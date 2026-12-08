@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="kuitansi_pembayaran" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40" uuid="6fb45509-c2ee-4ea9-b803-11e0064d1c4b">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SIKURSUS MySQL"/>
+	<parameter name="P_ID_PEMBAYARAN" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[1]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+            p.id_pembayaran,
+            p.id_pembayaran AS nomor_pembayaran,
+            ps.nama AS nama_peserta,
+            ps.nim,
+            k.nama_kursus,
+            kl.nama_kelas,
+            p.tanggal_bayar,
+            p.nominal,
+            p.metode AS metode_pembayaran,
+            p.status AS status_pembayaran
+        FROM pembayaran p
+        INNER JOIN pendaftaran df ON p.id_pendaftaran = df.id_pendaftaran
+        INNER JOIN peserta ps ON df.id_peserta = ps.id_peserta
+        INNER JOIN kelas kl ON df.id_kelas = kl.id_kelas
+        INNER JOIN kursus k ON kl.id_kursus = k.id_kursus
+        WHERE p.id_pembayaran = $P{P_ID_PEMBAYARAN}]]>
+	</queryString>
+	<field name="id_pembayaran" class="java.lang.Integer"/>
+	<field name="nomor_pembayaran" class="java.lang.Integer"/>
+	<field name="nama_peserta" class="java.lang.String"/>
+	<field name="nim" class="java.lang.String"/>
+	<field name="nama_kursus" class="java.lang.String"/>
+	<field name="nama_kelas" class="java.lang.String"/>
+	<field name="tanggal_bayar" class="java.sql.Date"/>
+	<field name="nominal" class="java.math.BigDecimal"/>
+	<field name="metode_pembayaran" class="java.lang.String"/>
+	<field name="status_pembayaran" class="java.lang.String"/>
+	<title>
+		<band height="95">
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="22" uuid="d79ae77a-db48-4004-83fd-2c204385f496"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[KUITANSI PEMBAYARAN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="24" width="515" height="18" uuid="acce9d48-88f9-4b68-86fe-3c4a50d1f4ca"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[UNIVERSITAS ISLAM NEGERI (UIN) SJECH M. DJAMIL DJAMBEK BUKITTINGGI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="42" width="515" height="16" uuid="fa57b7cf-1749-475c-865e-de3b3b7d2acf"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[FAKULTAS SAINS DAN TEKNOLOGI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="58" width="515" height="16" uuid="56d0a2af-ccae-4cd5-b69e-91634b9dc1da"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[PROGRAM STUDI INFORMATIKA]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="82" width="515" height="1" uuid="8ad3dd62-8b69-4320-858a-c4cdcfaaf9c4"/>
+			</line>
+		</band>
+	</title>
+	<detail>
+		<band height="240">
+			<staticText>
+				<reportElement x="0" y="10" width="140" height="22" uuid="8b090ec3-9efc-406c-aae3-69aa6ddabbe3"/>
+				<text><![CDATA[No. Transaksi]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="150" y="10" width="365" height="22" uuid="dce402d2-fd72-4f10-836c-3b281bb922aa"/>
+				<textFieldExpression><![CDATA[": " + $F{nomor_pembayaran}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="36" width="140" height="22" uuid="1c4e2ec9-26ab-4642-9d04-a43bc6ce3a4a"/>
+				<text><![CDATA[Nama]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="150" y="36" width="365" height="22" uuid="9aefd89b-ac7d-43e8-8f55-45d6fc2fb6f3"/>
+				<textFieldExpression><![CDATA[": " + $F{nama_peserta}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="62" width="140" height="22" uuid="e716e0b3-6166-4cad-bb42-f6b3e251f46c"/>
+				<text><![CDATA[NIM]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="150" y="62" width="365" height="22" uuid="1bb81a14-e697-4b7c-ab61-1b49e50eb3ce"/>
+				<textFieldExpression><![CDATA[": " + $F{nim}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="88" width="140" height="22" uuid="da87b6e0-48c1-4c0c-8459-d22da320e98b"/>
+				<text><![CDATA[Kursus]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="150" y="88" width="365" height="22" uuid="fce29a11-99e8-4b95-a7a4-32b464aa3ec6"/>
+				<textFieldExpression><![CDATA[": " + $F{nama_kursus}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="114" width="140" height="22" uuid="abd16d42-947a-49a5-a95a-e55f2ea36eeb"/>
+				<text><![CDATA[Kelas]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="150" y="114" width="365" height="22" uuid="379cde00-0232-46b4-8aac-5c5016975b11"/>
+				<textFieldExpression><![CDATA[": " + $F{nama_kelas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="140" width="140" height="22" uuid="46ec1fb3-50ee-42a9-a95b-a58b82c3950d"/>
+				<text><![CDATA[Tanggal]]></text>
+			</staticText>
+			<textField pattern="dd MMMM yyyy">
+				<reportElement x="150" y="140" width="365" height="22" uuid="3ee853f8-5a17-4e20-ba9d-11cbd2af95bb"/>
+				<textFieldExpression><![CDATA[": " + ($F{tanggal_bayar} == null ? "-" : new java.text.SimpleDateFormat("dd MMMM yyyy", new java.util.Locale("id", "ID")).format($F{tanggal_bayar}))]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="166" width="140" height="22" uuid="f23e6ee9-056a-4a34-b3a9-38056499c383"/>
+				<text><![CDATA[Metode]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="150" y="166" width="365" height="22" uuid="116af59a-0cce-429c-a2fc-8fffef2cf02e"/>
+				<textFieldExpression><![CDATA[": " + $F{metode_pembayaran}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="192" width="140" height="22" uuid="74533c08-aea2-4f74-9ad8-68c17e348e0a"/>
+				<text><![CDATA[Total Bayar]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="150" y="192" width="365" height="22" uuid="43db6ac8-3d14-416e-b2ac-1215ba027268"/>
+				<textFieldExpression><![CDATA[": Rp" + ($F{nominal} == null ? "0" : String.format(new java.util.Locale("id", "ID"), "%,.0f", $F{nominal}).replace(',', '.'))]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="218" width="140" height="22" uuid="a91d2399-3fc1-4572-bf43-fc27b7612a29"/>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="150" y="218" width="365" height="22" uuid="fb9f4db0-8ccd-40de-96d2-ca0214df8b29"/>
+				<textFieldExpression><![CDATA[": " + $F{status_pembayaran}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<noData>
+		<band height="40">
+			<staticText>
+				<reportElement x="0" y="10" width="515" height="20" uuid="7b12d2b5-2fe6-49b0-becd-02ae4fc3eb50"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[Data kuitansi pembayaran tidak ditemukan.]]></text>
+			</staticText>
+		</band>
+	</noData>
+</jasperReport>
